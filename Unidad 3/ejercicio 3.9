@@ -1,0 +1,32 @@
+Algoritmo sin_titulo
+	contador_de_calif<-0
+	c1<-0;c2<-0;c3<-0;c4<-0;c5<-0
+	Repetir
+		Escribir "ingrese la calificacion y el numero de comicion"
+		Leer Calif, comicion
+		Segun comicion Hacer
+					1:
+						contador_de_calif<-contador_de_calif+1
+					    c1<-c1+Calif
+					2:
+						contador_de_calif<-contador_de_calif+1
+						c2<-c2+Calif
+					3:
+						contador_de_calif<-contador_de_calif+1
+						c3<-c3+Calif
+					4:
+						contador_de_calif<-contador_de_calif+1
+						c4<-c4+Calif
+					5:	
+						contador_de_calif<-contador_de_calif+1
+						c5<-c5+Calif
+					De Otro Modo:
+						Escribir "comicion incorrecta"
+				FinSegun
+	Hasta Que contador_de_calif=24*5
+	Escribir "el promedio de la comicion 1 es ",c1/24
+	Escribir "el promedio de la comicion 2 es ",c2/24
+	Escribir "el promedio de la comicion 3 es ",c3/24
+	Escribir "el promedio de la comicion 4 es ",c4/24
+	Escribir "el promedio de la comicion 5 es ",c5/24
+FinAlgoritmo

@@ -1,0 +1,85 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+/// En una bolsa de trabajo,se desea organizar la información disponible, para
+/// ello, por cada persona, se carga Nombre,Dni, Telefono
+///,Nivel estudios ( P -> Primario    S -> Secundario    T > Terciario  U -> Universitario
+/// y el oficio o profesión.
+///
+/// Escriba un programa C++ que permita ingresar datos de personas hasta que el
+/// nombre sea "ZZZ"
+/// Codifique una función que retorne un vector con las personas que tengan el
+/// oficio o profesion que se ingresa como parámetro
+/// Codifique una función que determine si un dni existe ya en la lista.
+/// Utilice esa función para controlar el ingreso de datos, la carga de Dni debe
+/// ser repetitiva hasta que se ingrese un dni correctamente
+struct persona{
+	string nombre;
+	int dni;
+	string telefono;
+	char estudios;
+	string oficios;
+};
+bool existedocumento(vector<persona>lista, int dniabuscar){
+	for(size_t i=0;i<lista.size();i++){
+		if (dniabuscar == lista[i].dni)return true;
+	}
+	return false;
+}
+	
+vector<persona> GetListaPorOficio(vector<persona>lista, string oficiobuscar){
+	vector<persona>aux;
+	for (size_t i=0;i<lista.size();i++){
+		if (lista[i].oficios == oficiobuscar){
+			aux.push_back(lista[i]);
+		}
+	}
+	return aux;
+}
+int main() {
+	vector<persona>lista;
+	string nombre;
+	bool existe;
+	cout<<"Ingrese Nombre: "<<endl;
+	cin>> nombre;
+	while (nombre != "ZZZ"){
+		persona p;
+		p.nombre=nombre;
+		cout<<"Ingrese DNI: "<<endl;
+		cin>>p.dni;
+		existe = existedocumento(lista, p.dni);
+		///repito hasta que ingrese dni no repetido
+		while (existe==true){
+			cout<<"El DNI ya existe"<<endl;
+			cout<<"Ingrese nuevo DNI: "<<endl;
+			cin >> p.dni;
+			existe = existedocumento(lista, p.dni);
+		}
+		
+		cout<<"Ingrese telefono: "<<endl;
+		cin>>p.telefono;
+		cout<<"Ingrese estudios: "<<endl;
+		cin>>p.estudios;
+		cout<<"Ingrese oficios: "<<endl;
+		cin>>p.oficios;
+		/// agregar a la persona a la lista
+		lista.push_back(p);
+		cout<<"Ingrese nombre: "<<endl;
+		cin>>nombre;
+	}
+	string oficiobuscar;
+	cout<<"Ingrese oficio a buscar"<<endl;
+	cin>>oficiobuscar;
+	vector<persona>sublista=GetListaPorOficio(lista,oficiobuscar);
+	if (sublista.size()==0){
+		cout<<"No hay personas con el oficio "<<oficiobuscar;
+	}
+	else{
+		cout<<"Lista de persona con el oficio "<<oficiobuscar<<endl;
+		for(size_t i=0;i<sublista.size();i++){
+			cout<<sublista[i].nombre;
+		}
+	}
+	return 0;
+}
+

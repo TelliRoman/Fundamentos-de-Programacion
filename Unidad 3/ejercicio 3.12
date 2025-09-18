@@ -1,0 +1,21 @@
+Algoritmo sin_titulo
+	escribir "Ingrese la cantidad de alumnos que aprobaron"
+	leer C
+	SI C=0 entonces
+		Escribir "Nadie Aprobo"
+	SiNo
+		nota9o10<-0
+		contadordenotas<-0
+		Repetir
+			contadordenotas<-contadordenotas+1
+			Escribir "Ingrese Nota de los aprobados"	
+			leer nota
+			si nota>=9 entonces
+				nota9o10<-nota9o10+1
+			FinSi
+		Hasta Que contadordenotas=c
+		Escribir "El porcentaje de las notas mayores a 9 es ",100*nota9o10/c,"%"
+	FinSi
+
+	
+FinAlgoritmo

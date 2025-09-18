@@ -1,0 +1,24 @@
+Algoritmo sin_titulo
+	mayoredad<-0
+	mayoredad2<-0
+	nombres2<-"e"
+	nombres<-"her"
+	Repetir
+		Escribir "ingrese Nombre, Apellido y edad (terminar de ingresar datos con la edad 0)"
+		Leer nomyA, E
+		si E>mayoredad Entonces
+			mayoredad2<-mayoredad
+			nombres2<-nombres
+			mayoredad<-E
+			nombres<-nomyA
+		SiNo
+			Si E>mayoredad2 Entonces
+				mayoredad2<-E
+				nombres2<-nomyA
+			FinSi
+			
+		FinSi
+	Hasta Que E=0
+	Escribir "Los Alumnos mas grandes son ",nombres , " y ", nombres2 , " con ", mayoredad ," y ", mayoredad2 ," años."
+
+FinAlgoritmo

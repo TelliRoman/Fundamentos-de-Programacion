@@ -1,0 +1,38 @@
+#include <iostream>
+#include <tuple>
+using namespace std;
+tuple<float,int> mejorpromedio(matrix<int>notas){
+	float prom,mejorprom=0;
+	int numeroalum;
+	for (int i=0;i<notas.size(0);i++){
+		prom=0;
+		for(int j=0;j<notas.size(1);j++){
+			prom+=notas[i][j];
+		}
+		prom=prom/notas.size(1);
+		if (prom>mejorprom){
+				mejorprom=prom;
+				numeroalum=i;
+			}
+	}
+	return make_tuple(mejorprom,numeroalum);
+}
+int main(int argc, char *argv[]) {
+	matrix<int>notas(200,35);
+	int nummateria,numeroalum,notafinal;
+	for (int i=0;i<7000;i++){
+		cout<<"Ingrese el Numero de alumno: "<<endl;
+		cin>>numeroalum;
+		cout<<"Ingrese el numero de materia: "<<endl;
+		cin>>nummateria;
+		cout<<"Ingrese el Nota: "<<endl;
+		cin>>notafinal;
+		notas[numeroalum][nummateria]=notafinal;
+	}
+	float mejorprome;
+	int numerodealumno;
+	tie(mejorprome,numerodealumno)=mejorpromedio(notas);
+	cout<<"El mejor promedio fue "<<mejorprome<<"del alumno "<<numerodealumno;
+	return 0;
+}
+

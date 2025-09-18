@@ -1,0 +1,23 @@
+Algoritmo EJERCICIO_2_13
+	///Definicion: Obtener la liquidacion del Sueldo
+	///Datos: Nombre y Apellido, DNI, Sueldo Basico,
+    ///Bonifica: Amtiguaedad 1.2% por año, presentismo Monto fijo 
+	///Descuenta: Aporte jubilatori 11% de sueldo Basico, Aporte 
+	///obra social 3% Sueldo Basico y Aporte Gremial 1% de SB
+	/// El empleador paga ademas 300 por esposa y 400 por hijo.
+	Escribir "Ingrese su Nombre, Apellido y DNI "
+	Leer NA
+	Escribir "Ingrese su Sueldo basico"
+	Leer SB
+	Escribir "Ingrese su Amtiguedad en Años "
+	Leer Ant
+	Escribir "Ingrese 1 si es casado 0 si es soltero"
+	LEER EC
+    Escribir "Ingrese numeros de Hijos"
+	Leer NH
+	Escribir "Presentismo: Ingrese 1 si corresponde cobrar, 0 sino"
+	Leer p
+SF<-SB+(400*NH)+Ant*1.2-(SB*0.11)-(SB*0.03)-(SB*0.01)+(EC*300)+(p*1000)//Calculo la liquidacion del sueldo restando los descuentos y sumando los bonos
+	Escribir "Señor/señora ",NA, " Su sueldo es ", SF
+FinAlgoritmo
+

@@ -1,0 +1,64 @@
+#include <iostream>
+#include <vector>
+#include <tuple>
+#include <string>
+using namespace std;
+struct Evento{
+	string tipo;
+	int jugador;
+};
+tuple<int,int,int,int,int> resumen_partido (vector<Evento>v,int numjugador){
+	int ace ,errorf,tirog,falta2,quiebre;
+	ace=errorf=tirog=falta2=quiebre=0;
+	for (size_t i=0; i<v.size(); i++){
+		if (v[i].jugador=numjugador){
+			if (v[i].tipo == "ace") 
+				ace++;
+			if (v[i].tipo == "error no forzado") 
+				errorf++;
+			if (v[i].tipo == "tiro ganador") 
+				tirog++;
+			if (v[i].tipo == "doble falta") 
+				falta2++;
+			if (v[i].tipo == "quiebre") 
+				quiebre++;
+		}
+	}
+	return make_tuple(ace,errorf,tirog,falta2,quiebre);
+}
+
+int main(int argc, char *argv[]) {
+	vector<Evento> partido;
+	int jug,i=0;
+	cout<<"Ingrese jugador: "<<endl;
+	cin>>jug;
+	while(jug!=0){
+		partido.resize(partido.size()+1);
+		partido[i].jugador=jug;
+		cout<<"Ingrese el evento ocurrido: "<<endl;
+		cin.ignore();
+		getline (cin>>partido[i].tipo);
+		cout<<"Ingrese jugador: "<<endl;
+		cin>>jug;
+		i++;
+	}
+	int ace ,errorf,tirog,falta2,quiebre;
+	int ace1 ,errorf1,tirog1,falta21,quiebre1;
+	cout<<"El resumen del jugador 1 es: "<<endl;
+	tie(ace ,errorf,tirog,falta2,quiebre)=resumen_partido(partido, 1);
+	cout << "ace: " << ace<< endl;
+	cout << "error no forzado: "<< errorf<< endl;
+	cout << "tiro ganador: "<< tirog<< endl;
+	cout << "doble falta: "<< falta2<< endl;
+	cout << "quiebre: " << quiebre << endl;
+	
+	cout<<"El resumen del jugador 2 es: "<<endl;
+	tie(ace1 ,errorf1,tirog1,falta21,quiebre1)=resumen_partido(partido, 2);
+	cout << "ace: " << ace1<< endl;
+	cout << "error no forzado: "<< errorf1<< endl;
+	cout << "tiro ganador: "<< tirog1<< endl;
+	cout << "doble falta: "<< falta21<< endl;
+	cout << "quiebre: " << quiebre1 << endl;
+	return 0;
+}
+

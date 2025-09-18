@@ -1,0 +1,11 @@
+Algoritmo sin_titulo
+	Escribir "Ingrese un Numero Natural"
+	Leer N
+	c<-0
+	factorial<-1
+	Repetir
+		c<-c+1
+		factorial<-factorial*c
+	Hasta Que c=n
+	Escribir n,"! es ", factorial
+FinAlgoritmo

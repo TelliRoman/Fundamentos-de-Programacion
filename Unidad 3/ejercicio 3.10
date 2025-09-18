@@ -1,0 +1,29 @@
+Algoritmo ejer3_10
+	cont1<-0;cont2<-0;cont3<-0;cont4<-0
+	c1<-0;c2<-0;c3<-0;c4<-0;c5<-0
+	Repetir
+		Escribir "ingrese la calificacion y el numero de comicion(para terminar de ingresar datos ingrese 0)"
+		Leer Calif, comicion
+		Segun comicion Hacer
+					1:
+						cont1<-cont1+1
+					    c1<-c1+Calif
+					2:
+						cont2<-cont2+1
+						c2<-c2+Calif
+					3:
+						cont3<-cont3+1
+						c3<-c3+Calif
+					4:
+						cont4<-cont4+1
+						c4<-c4+Calif
+					De Otro Modo:
+						Escribir "comicion incorrecta"
+				FinSegun
+			Hasta Que comicion=0 o calif=0
+	Escribir "el promedio de la comicion 1 es ",c1/cont1
+	Escribir "el promedio de la comicion 2 es ",c2/cont2
+	Escribir "el promedio de la comicion 3 es ",c3/cont3
+	Escribir "el promedio de la comicion 4 es ",c4/cont4
+	
+FinAlgoritmo
